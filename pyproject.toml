@@ -1,7 +1,7 @@
 [project]
 name = "crl-action-chunking-online"
 version = "1.0.0"
-description = "Three Steps at a Time: Action Chunked Contrastive Reinforcement Learning"
+description = "Three Steps at a Time: Action-Chunked Contrastive Reinforcement Learning"
 readme = "README.md"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"

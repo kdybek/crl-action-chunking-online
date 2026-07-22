@@ -62,7 +62,7 @@ class RunConfig:
 
     # wandb logging
     exp_name: str = "run"
-    log_wandb: bool = True
+    log_wandb: bool = False
     wandb_entity: Optional[str] = None
     wandb_project_name: str = "crl-action-chunking-online"
     wandb_group: str = "debug"
