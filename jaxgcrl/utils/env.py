@@ -4,7 +4,6 @@ import os
 from collections import namedtuple
 from datetime import datetime
 
-import flax.linen as nn
 import jax
 import wandb_osh
 from brax.io import html
@@ -14,39 +13,24 @@ from wandb_osh.hooks import TriggerWandbSyncHook
 import wandb
 from jaxgcrl.envs.ant import Ant
 from jaxgcrl.envs.ant_ball import AntBall
-from jaxgcrl.envs.ant_ball_maze import AntBallMaze
 from jaxgcrl.envs.ant_maze import AntMaze
 from jaxgcrl.envs.ant_push import AntPush
 from jaxgcrl.envs.half_cheetah import Halfcheetah
 from jaxgcrl.envs.humanoid import Humanoid
 from jaxgcrl.envs.humanoid_maze import HumanoidMaze
-from jaxgcrl.envs.pusher import Pusher, PusherReacher
-from jaxgcrl.envs.pusher2 import Pusher2
-from jaxgcrl.envs.reacher import Reacher
-from jaxgcrl.envs.simple_maze import SimpleMaze
 
 legal_envs = (
     "ant",
-    "ant_random_start",
     "ant_ball",
     "ant_push",
     "humanoid",
-    "reacher",
     "cheetah",
-    "pusher_easy",
-    "pusher_hard",
-    "pusher_reacher",
-    "pusher2",
-    "ant_ball_maze",
     "ant_u_maze",
     "ant_big_maze",
     "ant_hardest_maze",
     "humanoid_u_maze",
     "humanoid_big_maze",
     "humanoid_hardest_maze",
-    "simple_u_maze",
-    "simple_big_maze",
-    "simple_hardest_maze",
 )
 
 
@@ -65,12 +49,8 @@ def create_env(env_name: str, backend: str = None, **kwargs) -> object:
     Raises:
         ValueError: If the specified environment name is unknown.
     """
-    if env_name == "reacher":
-        env = Reacher(backend=backend or "generalized")
-    elif env_name == "ant":
+    if env_name == "ant":
         env = Ant(backend=backend or "spring")
-    elif env_name == "ant_random_start":
-        env = Ant(backend=backend or "spring", randomize_start=True)
     elif env_name == "ant_ball":
         env = AntBall(backend=backend or "spring")
     elif env_name == "ant_push":
@@ -78,29 +58,15 @@ def create_env(env_name: str, backend: str = None, **kwargs) -> object:
         assert backend == "mjx" or backend is None
         env = AntPush(backend=backend or "mjx")
     elif "maze" in env_name:
-        if "ant_ball" in env_name:
-            env = AntBallMaze(backend=backend or "spring",
-                              maze_layout_name=env_name[9:])
-        elif "ant" in env_name:
+        if "ant" in env_name:
             # Possible env_name = {'ant_u_maze', 'ant_big_maze', 'ant_hardest_maze'}
             env = AntMaze(backend=backend or "spring", maze_layout_name=env_name[4:])
         elif "humanoid" in env_name:
             # Possible env_name = {'humanoid_u_maze', 'humanoid_big_maze', 'humanoid_hardest_maze'}
             env = HumanoidMaze(backend=backend or "spring",
                                maze_layout_name=env_name[9:])
-        else:
-            # Possible env_name = {'simple_u_maze', 'simple_big_maze', 'simple_hardest_maze'}
-            env = SimpleMaze(backend=backend or "spring", maze_layout_name=env_name[7:])
     elif env_name == "cheetah":
         env = Halfcheetah(backend=backend or "spring")
-    elif env_name == "pusher_easy":
-        env = Pusher(backend=backend or "generalized", kind="easy")
-    elif env_name == "pusher_hard":
-        env = Pusher(backend=backend or "generalized", kind="hard")
-    elif env_name == "pusher_reacher":
-        env = PusherReacher(backend=backend or "generalized")
-    elif env_name == "pusher2":
-        env = Pusher2(backend=backend or "generalized")
     elif env_name == "humanoid":
         env = Humanoid(backend=backend or "spring")
     else:
