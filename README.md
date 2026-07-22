@@ -22,7 +22,7 @@ python run.py --env <ENV> --total_env_steps 60000000 --num_envs 512 --num_eval_e
 >[!NOTE]
 >If you would like the experiments to be logged to wandb, you should add the following flags: `--log_wandb`, `--wandb_entity <WANDB_ENTITY>`, `--wandb_project_name <WANDB_PROJECT_NAME>`, `--wandb_group <WANDB_GROUP>`.
 
-Add the following flags to use the network depth scaling ablation architecture: `--use_ln`, `--skip_connections 4`, `--n_hidden <N_HIDDEN LAYERS>`.
+Add the following flags to use the network depth scaling ablation architecture: `--use_ln`, `--skip_connections 4`, `--n_hidden <N_HIDDEN_LAYERS>`.
 
 # Citing
 ```bibtex
