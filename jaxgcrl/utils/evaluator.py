@@ -81,7 +81,7 @@ def generate_unroll(actor_step, training_state, env, env_state, unroll_length, e
     return final_state, data
 
 
-def generate_chunked_unroll(get_actions, action_step, receding_horizon, training_state, env, env_state, unroll_length, extra_fields=()):
+def generate_chunked_unroll(get_actions, action_step, replanning_frequency, training_state, env, env_state, unroll_length, extra_fields=()):
     """Collect trajectories of given unroll_length."""
 
     @jax.jit
@@ -103,7 +103,7 @@ def generate_chunked_unroll(get_actions, action_step, receding_horizon, training
 
         nstate, transition = action_step(action, env, state, extra_fields=extra_fields)
 
-        chunk_idx = (chunk_idx + 1) % receding_horizon
+        chunk_idx = (chunk_idx + 1) % replanning_frequency
 
         return (nstate, chunk_idx, actions), transition
 
@@ -198,10 +198,10 @@ class ActorEvaluator:
 class ChunkedActorEvaluator:
     """Single GPU evaluator that evaluates an arbitrary chunked actor function. Used by the ACCRL agent."""
 
-    def __init__(self, get_actions, action_step, receding_horizon, eval_env, num_eval_envs, episode_length, key, full_chunk):
+    def __init__(self, get_actions, action_step, replanning_frequency, eval_env, num_eval_envs, episode_length, key, full_chunk):
         self._key = key
         self._eval_walltime = 0.0
-        self._receding_horizon = receding_horizon
+        self._replanning_frequency = replanning_frequency
         self._full_chunk = full_chunk
 
         eval_env = envs.training.EvalWrapper(eval_env)
@@ -212,7 +212,7 @@ class ChunkedActorEvaluator:
             return generate_chunked_unroll(
                 get_actions,
                 action_step,
-                receding_horizon,
+                replanning_frequency,
                 training_state,
                 eval_env,
                 eval_first_state,
@@ -275,14 +275,11 @@ class ChunkedActorEvaluator:
         self._eval_walltime = self._eval_walltime + epoch_eval_time
         metrics["walltime"] = self._eval_walltime
 
-        metrics_rh = {
-            f"eval/rh{self._receding_horizon}/{key}": value for key, value in metrics.items()}
-        metrics_full_chunk = {}
-
         if self._full_chunk:
-            metrics_full_chunk = {
+            metrics = {
                 f"eval/full_chunk/{key}": value for key, value in metrics.items()}
+        else:
+            metrics = {
+                f"eval/rf{self._replanning_frequency}/{key}": value for key, value in metrics.items()}
 
-        metrics_all = {**metrics_rh, **metrics_full_chunk}
-
-        return metrics_all
+        return metrics

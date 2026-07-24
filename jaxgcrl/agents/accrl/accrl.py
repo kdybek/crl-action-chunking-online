@@ -656,21 +656,19 @@ class ACCRL:
             training_state, env_state, buffer_state, prefill_key
         )
 
-        receding_horizons = [1, 3, 5, 10, 15, 30]
-        receding_horizons = [
-            h for h in receding_horizons if h <= self.action_chunk_length]
+        replanning_frequencies = [1, self.action_chunk_length]
         """Setting up evaluators"""
         evaluators = [
             ChunkedActorEvaluator(
                 get_deterministic_actions,
                 action_step,
-                receding_horizon,
+                replanning_frequency,
                 eval_env,
                 num_eval_envs=config.num_eval_envs,
                 episode_length=config.episode_length,
                 key=eval_env_key,
-                full_chunk=receding_horizon == self.action_chunk_length,
-            ) for receding_horizon in receding_horizons
+                full_chunk=replanning_frequency == self.action_chunk_length,
+            ) for replanning_frequency in replanning_frequencies
         ]
 
         # Initial eval
