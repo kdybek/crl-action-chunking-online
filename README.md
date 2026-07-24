@@ -1,10 +1,10 @@
-# Three Steps at a Time: Action-Chunked Contrastive Reinforcement Learning - Online Setting
+# Online Action-Chunked Contrastive RL
 
 <p align="center">
 TODO: links
 </p>
 
-Our work builds on top of [JAXGCRL](https://github.com/MichalBortkiewicz/JaxGCRL).
+Official code for "Three Steps at a Time: Action Chunking Improves Contrastive Reinforcement Learning". Our work builds on top of [JAXGCRL](https://github.com/MichalBortkiewicz/JaxGCRL).
 
 # Installation
 
@@ -38,7 +38,7 @@ python run.py \
     --energy_fn norm
 ```
 
-The available environments are `ant`, `ant_u_maze`, `ant_big_maze`, `ant_hardest_maze`, `ant_ball`, `ant_push`, `humanoid`, `humanoid_u_maze`, `humanoid_big_maze`, `humanoid_hardest_maze`, and `cheetah`.
+The available environments are `ant`, `ant_u_maze`, `ant_big_maze`, `ant_hardest_maze`, `ant_ball`, `ant_push`, `humanoid`, `humanoid_u_maze`, `humanoid_big_maze`, `humanoid_hardest_maze`, and `cheetah`. Standard CRL is equivalent to CRL + AC with `action_chunk_length` set to 1.
 
 >[!NOTE]
 >If you would like the experiments to be logged to wandb, you should add the following flags: `--log_wandb`, `--wandb_entity <WANDB_ENTITY>`, `--wandb_project_name <WANDB_PROJECT_NAME>`, `--wandb_group <WANDB_GROUP>`.
