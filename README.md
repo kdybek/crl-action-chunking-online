@@ -38,7 +38,7 @@ python run.py \
     --energy_fn norm
 ```
 
-The available environments are `ant`, `ant_u_maze`, `ant_big_maze`, `ant_hardest_maze`, `ant_ball`, `ant_push`, `humanoid`, `humanoid_u_maze`, `humanoid_big_maze`, `humanoid_hardest_maze`, and `cheetah`. The seeds used in our experiments were 0, 1, 2, 3, and 4.
+The available environments are `ant`, `ant_u_maze`, `ant_big_maze`, `ant_hardest_maze`, `ant_ball`, `ant_push`, `humanoid`, `humanoid_u_maze`, `humanoid_big_maze`, `humanoid_hardest_maze`, and `cheetah`.
 
 >[!NOTE]
 >If you would like the experiments to be logged to wandb, you should add the following flags: `--log_wandb`, `--wandb_entity <WANDB_ENTITY>`, `--wandb_project_name <WANDB_PROJECT_NAME>`, `--wandb_group <WANDB_GROUP>`.
