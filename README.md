@@ -27,7 +27,7 @@ python run.py \
     --total_env_steps 60000000 \
     --num_envs 512 \
     --num_eval_envs 512 \
-    --num_evals 64 \
+    --num_evals 65 \
     --unroll_length 62 \
     --min_replay_size 1000 \
     --max_replay_size 10000 \

@@ -30,7 +30,6 @@ class RunConfig:
         action_repeat: the number of timesteps to repeat an action
         exp_name: the name of the experiment for logging
         num_evals: the number of evals to run during the entire training run.
-            Does not include the initial eval at step 0, which is always run.
             Increasing the number of evals increases total training time
     """
 
@@ -54,8 +53,8 @@ class RunConfig:
 
     action_repeat: int = 1
 
-    # total number of evals during training, not including the initial eval at step 0
-    num_evals: int = 64
+    # total number of evals
+    num_evals: int = 65
 
     seed: int = 0
     backend: Optional[Literal["mjx", "spring", "positional", "generalized"]] = None

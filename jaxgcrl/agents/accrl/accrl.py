@@ -258,12 +258,14 @@ class ACCRL:
             action_repeat=config.action_repeat,
         )
 
+        assert config.num_evals > 1, "num_evals must be greater than 1 (initial eval + training evals)"
+
         env_steps_per_actor_step = config.num_envs * self.unroll_length
         num_prefill_env_steps = self.min_replay_size * config.num_envs
         num_prefill_actor_steps = np.ceil(self.min_replay_size / self.unroll_length)
         num_training_steps_per_epoch = np.ceil(
             (config.total_env_steps - num_prefill_env_steps) /
-            (config.num_evals * env_steps_per_actor_step)
+            ((config.num_evals - 1) * env_steps_per_actor_step)
         )
 
         assert num_training_steps_per_epoch > 0, (
@@ -690,7 +692,7 @@ class ACCRL:
 
         training_walltime = 0
         logging.info("starting training....")
-        for ne in range(config.num_evals):
+        for ne in range(config.num_evals - 1):
             t = time.time()
 
             key, epoch_key = jax.random.split(key)
