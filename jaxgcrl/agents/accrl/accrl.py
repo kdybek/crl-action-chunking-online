@@ -555,15 +555,15 @@ class ACCRL:
             valid_idx = jnp.where(valid, idx, 0)  # replace invalid indices with 0
             valid_idx = jnp.sort(valid_idx)[::-1]  # put 0s at the end
             num_valid = jnp.maximum(jnp.sum(valid), 1)
-            cycle_idx = idx % num_valid
-            valid_idx = valid_idx[cycle_idx]
 
-            replacement_idx = jax.random.choice(
+            repl_idx_aux = jax.random.randint(
                 sanitization_key,
-                valid_idx,
                 shape=(N,),
-                replace=True
+                minval=0,
+                maxval=num_valid,
             )
+
+            replacement_idx = valid_idx[repl_idx_aux]
 
             final_idx = jnp.where(valid, idx, replacement_idx)
 
