@@ -1,10 +1,10 @@
-# Online Action-Chunked Contrastive RL
+# Three Steps at a Time: Learning Representations from Action Sequences in Contrastive RL
 
-<p align="center">
-TODO: links
-</p>
+- **Paper (arXiv):** [arXiv:2608.30640](https://arxiv.org/abs/2608.30640)
+- **Project website:** [kdybek.github.io/action-chunked-contrastive-rl/](https://kdybek.github.io/action-chunked-contrastive-rl/)
+- **Authors:** Michal Korniak, Kamil Dybek, Benjamin Eysenbach, Marco Bagatella, Michał Bortkiewicz
 
-Official code for "Three Steps at a Time: Action Chunking Improves Contrastive Reinforcement Learning". Our work builds on top of [JAXGCRL](https://github.com/MichalBortkiewicz/JaxGCRL).
+Official code for "Three Steps at a Time: Learning Representations from Action Sequences in Contrastive RL". Our work builds on top of [JAXGCRL](https://github.com/MichalBortkiewicz/JaxGCRL).
 
 # Installation
 
@@ -51,7 +51,15 @@ Add the following flags to use the network depth scaling ablation architecture: 
 
 The evaluation metrics for both full chunk execution ($H_{\text{exec}}{=}H$) and replanning frequency equal to 1 ($H_{\text{exec}}{=}1$) are automatically logged with prefixes `eval/full_chunk/` and `eval/rf1/` respectively.
 
-# Citing
+## Citation
+
 ```bibtex
-TODO
-```
+@misc{korniak2026stepstimelearningrepresentations,
+      title={Three Steps at a Time: Learning Representations from Action Sequences in Contrastive RL}, 
+      author={Michal Korniak and Kamil Dybek and Benjamin Eysenbach and Marco Bagatella and Michał Bortkiewicz},
+      year={2026},
+      eprint={2608.30640},
+      archivePrefix={arXiv},
+      primaryClass={cs.LG},
+      url={https://arxiv.org/abs/2608.30640}, 
+}
